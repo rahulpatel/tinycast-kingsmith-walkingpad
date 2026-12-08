@@ -7,7 +7,7 @@ let serviceUUID = CBUUID(string: "FE00")
 let notifyUUID = CBUUID(string: "FE01")
 let writeUUID = CBUUID(string: "FE02")
 
-/// Set WALKINGPAD_DEBUG=1 to trace Bluetooth activity on stderr when running the compiled binary by hand.
+/// Set WALKINGPAD_DEBUG=1 to trace Bluetooth activity on stderr.
 func debug(_ message: @autoclosure () -> String) {
   guard ProcessInfo.processInfo.environment["WALKINGPAD_DEBUG"] != nil else { return }
   FileHandle.standardError.write(Data("[\(Date().timeIntervalSince1970)] \(message())\n".utf8))
@@ -23,7 +23,6 @@ enum PadError: LocalizedError, CustomStringConvertible {
   case noResponse
   case notRunning
 
-  // The Raycast bridge reports errors with `String(describing:)`.
   var description: String { errorDescription ?? "Unknown error" }
 
   var errorDescription: String? {
@@ -31,7 +30,7 @@ enum PadError: LocalizedError, CustomStringConvertible {
     case .bluetoothOff:
       "Bluetooth is turned off. Turn it on in System Settings and try again."
     case .bluetoothUnauthorized:
-      "Raycast doesn't have access to Bluetooth. Allow it in System Settings → Privacy & Security → Bluetooth."
+      "Tinycast doesn't have access to Bluetooth. Allow it in System Settings → Privacy & Security → Bluetooth."
     case .bluetoothUnavailable:
       "Bluetooth isn't available on this Mac."
     case .notFound:
@@ -104,6 +103,7 @@ final class Pad: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate, @unch
     central = CBCentralManager(delegate: self, queue: queue)
   }
 
+  /// Connects to the pad with the given identifier, or to the first WalkingPad found nearby if it's empty.
   static func open(padId: String) async throws -> Pad {
     let pad = Pad()
     try await pad.wait(for: .poweredOn, timeout: 5, orFail: .bluetoothUnavailable) {
@@ -131,10 +131,6 @@ final class Pad: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate, @unch
     queue.sync {
       if let peripheral { central.cancelPeripheralConnection(peripheral) }
     }
-  }
-
-  func result(running: Bool, speedKmh: Double) -> PadResult {
-    PadResult(id: id, name: name, running: running, speedKmh: speedKmh)
   }
 
   // MARK: Commands
