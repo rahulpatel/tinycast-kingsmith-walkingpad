@@ -1,3 +1,6 @@
-build/
+node_modules/
+/build/
+/swift/build/
 .DS_Store
 __pycache__/
+raycast-env.d.ts

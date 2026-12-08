@@ -1,33 +1,45 @@
 # WalkingPad
 
-Control a KingSmith WalkingPad (A1/P1/R1 family) from Tinycast (or Raycast) over Bluetooth LE.
-It's a native Swift binary with no runtime dependencies. Protocol from
+A Raycast/Tinycast extension that starts, stops and changes the speed of a KingSmith WalkingPad
+(A1/P1/R1 family) over Bluetooth LE. The Bluetooth side is a small native Swift binary
+(`assets/walkingpad`), so there's no Python or other runtime to install. Protocol from
 [ph4-walkingpad](https://github.com/ph4r05/ph4-walkingpad).
 
 The pad accepts one Bluetooth connection at a time, so close the phone app first.
 
-## Install on a Mac
+## Install
 
-The built extension, including the universal binary, is committed in `extension/`, so you don't need to build it.
+**Tinycast:** go to **Settings → Extensions → Install → Install from GitHub…** and enter `rahulpatel/walkingpad`.
+Tinycast needs Node and npm/pnpm for this; it runs `install --ignore-scripts` and `ray build`.
 
-1. Clone this repo.
-2. In Tinycast, go to **Settings → Extensions → Install → Add from folder…** and choose `extension/`.
-3. Run **Start/Stop WalkingPad** once, and allow Bluetooth when macOS asks.
-4. Optional: give commands global shortcuts in Tinycast.
+**Raycast:** run `npm install && npm run dev` in a clone. Raycast keeps the extension after you stop the dev server.
 
-Commands: Start/Stop (toggle), Start [km/h], Stop, Set Speed <km/h>, Faster [step], Slower [step].
+On first use, allow Bluetooth when macOS asks. If it doesn't ask, allow it under
+System Settings → Privacy & Security → Bluetooth.
+
+## Commands
+
+| Command | Arguments |
+| --- | --- |
+| Start/Stop WalkingPad | |
+| Start WalkingPad | km/h (optional) |
+| Stop WalkingPad | |
+| Set WalkingPad Speed | km/h, 0.5–6.0 (starts the belt if needed) |
+| WalkingPad Faster / Slower | step (optional, default 0.5) |
 
 ## CLI
 
-`extension/assets/walkingpad` also works on its own:
+The binary also works on its own:
 
 ```
-walkingpad toggle | start [kmh] | stop | speed <kmh> | faster [step] | slower [step] | status | scan
+assets/walkingpad toggle | start [kmh] | stop | speed <kmh> | faster [step] | slower [step] | status | scan
 ```
 
-The pad's Bluetooth ID is cached in `~/.cache/walkingpad-address`. Delete it if you change pads.
+The pad's Bluetooth ID is cached in `~/.cache/walkingpad-address`. Delete it if you switch pads.
 
-## Building
+## Development
 
-You need the Xcode command-line tools (`swiftc`). Run `./scripts/build.sh`. It rebuilds the
-universal binary and the command files in `extension/`. Then re-add the folder in Tinycast.
+- `src/`: the extension's TypeScript. Each command calls the binary and shows its output as a HUD.
+- `swift/walkingpad.swift`: the Bluetooth controller. After changing it, run `npm run build:binary`
+  (needs Xcode command-line tools) and **commit `assets/walkingpad`**. Installs use the committed
+  binary and never compile Swift.

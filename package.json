@@ -4,10 +4,14 @@
   "title": "WalkingPad",
   "description": "Start, stop and change the speed of a KingSmith WalkingPad over Bluetooth",
   "icon": "icon.png",
-  "author": "rahul",
-  "categories": ["Productivity"],
+  "author": "rahulpatel",
+  "categories": [
+    "Productivity"
+  ],
   "license": "MIT",
-  "platforms": ["macOS"],
+  "platforms": [
+    "macOS"
+  ],
   "commands": [
     {
       "name": "toggle",
@@ -23,7 +27,12 @@
       "description": "Start the belt, optionally at a speed",
       "mode": "no-view",
       "arguments": [
-        { "name": "speed", "placeholder": "km/h", "type": "text", "required": false }
+        {
+          "name": "speed",
+          "placeholder": "km/h",
+          "type": "text",
+          "required": false
+        }
       ]
     },
     {
@@ -40,7 +49,12 @@
       "description": "Set the belt speed (0.5-6.0 km/h), starting it if needed",
       "mode": "no-view",
       "arguments": [
-        { "name": "speed", "placeholder": "km/h", "type": "text", "required": true }
+        {
+          "name": "speed",
+          "placeholder": "km/h",
+          "type": "text",
+          "required": true
+        }
       ]
     },
     {
@@ -50,7 +64,12 @@
       "description": "Increase speed (default 0.5 km/h)",
       "mode": "no-view",
       "arguments": [
-        { "name": "step", "placeholder": "0.5", "type": "text", "required": false }
+        {
+          "name": "step",
+          "placeholder": "0.5",
+          "type": "text",
+          "required": false
+        }
       ]
     },
     {
@@ -60,11 +79,25 @@
       "description": "Decrease speed (default 0.5 km/h)",
       "mode": "no-view",
       "arguments": [
-        { "name": "step", "placeholder": "0.5", "type": "text", "required": false }
+        {
+          "name": "step",
+          "placeholder": "0.5",
+          "type": "text",
+          "required": false
+        }
       ]
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.80.0"
+    "@raycast/api": "^1.104.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "build:binary": "./scripts/build-binary.sh"
   }
 }
