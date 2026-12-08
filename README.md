@@ -9,7 +9,7 @@ The pad accepts one Bluetooth connection at a time, so close the phone app first
 
 ## Install
 
-**Tinycast:** go to **Settings → Extensions → Install → Install from GitHub…** and enter `rahulpatel/walkingpad`.
+**Tinycast:** go to **Settings → Extensions → Install → Install from GitHub…** and enter `rahulpatel/raycast-walkingpad`.
 Tinycast needs Node and npm/pnpm for this; it runs `install --ignore-scripts` and `ray build`.
 
 **Raycast:** run `npm install && npm run dev` in a clone. Raycast keeps the extension after you stop the dev server.
