@@ -1,45 +1,28 @@
-# KingSmith WalkingPad for Raycast
+# KingSmith WalkingPad
 
-A Raycast/Tinycast extension that starts, stops and changes the speed of a KingSmith WalkingPad
-(A1/P1/R1 family) over Bluetooth LE. The Bluetooth side is a small native Swift binary
-(`assets/walkingpad`), so there's no Python or other runtime to install. Protocol from
-[ph4-walkingpad](https://github.com/ph4r05/ph4-walkingpad).
+Control a KingSmith WalkingPad treadmill from Raycast over Bluetooth. Start and stop the belt, set an exact speed, or speed it up and slow it down. Assign hotkeys to the commands to control the belt without leaving your keyboard. Everything runs inside the extension, so there's nothing else to install.
 
-The pad accepts one Bluetooth connection at a time, so close the phone app first.
+Tested with the WalkingPad P1. Other models that use the KS Fit app over Bluetooth, such as the A1 and R1, use the same protocol and should work too.
 
-## Install
+## Setup
 
-**Tinycast:** go to **Settings → Extensions → Install → Install from GitHub…** and enter `rahulpatel/raycast-kingsmith-walkingpad`.
-Tinycast needs Node and npm/pnpm for this; it runs `install --ignore-scripts` and `ray build`.
+1. Switch on the WalkingPad.
+2. Close the KS Fit app on your phone. The WalkingPad only accepts one Bluetooth connection at a time.
+3. Run any command. The extension finds the WalkingPad and remembers it.
 
-**Raycast:** run `npm install && npm run dev` in a clone. Raycast keeps the extension after you stop the dev server.
-
-On first use, allow Bluetooth when macOS asks. If it doesn't ask, allow it under
-System Settings → Privacy & Security → Bluetooth.
+The first time you use the extension, macOS asks for permission to use Bluetooth.
 
 ## Commands
 
-| Command | Arguments |
-| --- | --- |
-| Start/Stop WalkingPad | |
-| Start WalkingPad | km/h (optional) |
-| Stop WalkingPad | |
-| Set WalkingPad Speed | km/h, 0.5–6.0 (starts the belt if needed) |
-| WalkingPad Faster / Slower | step (optional, default 0.5) |
+- **Start or Stop Belt** starts the belt if it's stopped, or stops it if it's running.
+- **Start Belt** starts the belt, at a speed in km/h if you enter one.
+- **Stop Belt** stops the belt.
+- **Set Speed** sets the speed between 0.5 and 6.0 km/h, starting the belt if it's stopped.
+- **Increase Speed** and **Decrease Speed** change the speed by the speed step in the preferences (0.5 km/h by default).
 
-## CLI
+## Troubleshooting
 
-The binary also works on its own:
+- **"No WalkingPad found":** make sure the WalkingPad is switched on and isn't connected to the KS Fit app on your phone.
+- **Raycast can't use Bluetooth:** allow Raycast in System Settings → Privacy & Security → Bluetooth.
 
-```
-assets/walkingpad toggle | start [kmh] | stop | speed <kmh> | faster [step] | slower [step] | status | scan
-```
-
-The pad's Bluetooth ID is cached in `~/.cache/walkingpad-address`. Delete it if you switch pads.
-
-## Development
-
-- `src/`: the extension's TypeScript. Each command calls the binary and shows its output as a HUD.
-- `swift/walkingpad.swift`: the Bluetooth controller. After changing it, run `npm run build:binary`
-  (needs Xcode command-line tools) and **commit `assets/walkingpad`**. Installs use the committed
-  binary and never compile Swift.
+The Bluetooth protocol comes from [ph4-walkingpad](https://github.com/ph4r05/ph4-walkingpad).

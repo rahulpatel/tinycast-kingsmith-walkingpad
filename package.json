@@ -2,30 +2,67 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "kingsmith-walkingpad",
   "title": "KingSmith WalkingPad",
-  "description": "Start, stop and change the speed of a KingSmith WalkingPad treadmill over Bluetooth",
+  "description": "Control a KingSmith WalkingPad treadmill over Bluetooth: start and stop the belt, set its speed, or speed it up and slow it down from your Mac.",
   "icon": "icon.png",
   "author": "rahulpatel",
   "categories": [
-    "Productivity"
+    "Other"
   ],
   "license": "MIT",
   "platforms": [
     "macOS"
   ],
+  "preferences": [
+    {
+      "name": "speedStep",
+      "title": "Speed step",
+      "description": "How much Increase Speed and Decrease Speed change the speed.",
+      "type": "dropdown",
+      "required": false,
+      "default": "0.5",
+      "data": [
+        {
+          "title": "0.1 km/h",
+          "value": "0.1"
+        },
+        {
+          "title": "0.2 km/h",
+          "value": "0.2"
+        },
+        {
+          "title": "0.5 km/h",
+          "value": "0.5"
+        },
+        {
+          "title": "1.0 km/h",
+          "value": "1.0"
+        }
+      ]
+    }
+  ],
   "commands": [
     {
-      "name": "toggle",
-      "title": "Start/Stop WalkingPad",
+      "name": "toggle-belt",
+      "title": "Start or Stop Belt",
       "subtitle": "WalkingPad",
-      "description": "Start the belt if it's stopped, stop it if it's running",
-      "mode": "no-view"
+      "description": "Start the belt if it's stopped, or stop it if it's running.",
+      "mode": "no-view",
+      "keywords": [
+        "toggle",
+        "treadmill",
+        "walk"
+      ]
     },
     {
-      "name": "start",
-      "title": "Start WalkingPad",
+      "name": "start-belt",
+      "title": "Start Belt",
       "subtitle": "WalkingPad",
-      "description": "Start the belt, optionally at a speed",
+      "description": "Start the belt, optionally at a speed in km/h.",
       "mode": "no-view",
+      "keywords": [
+        "treadmill",
+        "walk"
+      ],
       "arguments": [
         {
           "name": "speed",
@@ -36,18 +73,26 @@
       ]
     },
     {
-      "name": "stop",
-      "title": "Stop WalkingPad",
+      "name": "stop-belt",
+      "title": "Stop Belt",
       "subtitle": "WalkingPad",
-      "description": "Stop the belt",
-      "mode": "no-view"
+      "description": "Stop the belt.",
+      "mode": "no-view",
+      "keywords": [
+        "treadmill",
+        "walk"
+      ]
     },
     {
-      "name": "speed",
-      "title": "Set WalkingPad Speed",
+      "name": "set-speed",
+      "title": "Set Speed",
       "subtitle": "WalkingPad",
-      "description": "Set the belt speed (0.5-6.0 km/h), starting it if needed",
+      "description": "Set the belt speed between 0.5 and 6.0 km/h, starting the belt if it's stopped.",
       "mode": "no-view",
+      "keywords": [
+        "treadmill",
+        "walk"
+      ],
       "arguments": [
         {
           "name": "speed",
@@ -58,46 +103,46 @@
       ]
     },
     {
-      "name": "faster",
-      "title": "WalkingPad Faster",
+      "name": "increase-speed",
+      "title": "Increase Speed",
       "subtitle": "WalkingPad",
-      "description": "Increase speed (default 0.5 km/h)",
+      "description": "Speed the belt up by the speed step in the preferences.",
       "mode": "no-view",
-      "arguments": [
-        {
-          "name": "step",
-          "placeholder": "0.5",
-          "type": "text",
-          "required": false
-        }
+      "keywords": [
+        "faster",
+        "treadmill"
       ]
     },
     {
-      "name": "slower",
-      "title": "WalkingPad Slower",
+      "name": "decrease-speed",
+      "title": "Decrease Speed",
       "subtitle": "WalkingPad",
-      "description": "Decrease speed (default 0.5 km/h)",
+      "description": "Slow the belt down by the speed step in the preferences.",
       "mode": "no-view",
-      "arguments": [
-        {
-          "name": "step",
-          "placeholder": "0.5",
-          "type": "text",
-          "required": false
-        }
+      "keywords": [
+        "slower",
+        "treadmill"
       ]
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.104.0"
+    "@raycast/api": "^1.104.0",
+    "@raycast/utils": "^2.2.0"
   },
   "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
     "@types/node": "22.13.10",
-    "typescript": "^5.8.2"
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3"
   },
   "scripts": {
     "build": "ray build",
     "dev": "ray develop",
-    "build:binary": "./scripts/build-binary.sh"
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
   }
 }
