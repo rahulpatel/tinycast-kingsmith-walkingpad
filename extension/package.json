@@ -1,0 +1,70 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "walkingpad",
+  "title": "WalkingPad",
+  "description": "Start, stop and change the speed of a KingSmith WalkingPad over Bluetooth",
+  "icon": "icon.png",
+  "author": "rahul",
+  "categories": ["Productivity"],
+  "license": "MIT",
+  "platforms": ["macOS"],
+  "commands": [
+    {
+      "name": "toggle",
+      "title": "Start/Stop WalkingPad",
+      "subtitle": "WalkingPad",
+      "description": "Start the belt if it's stopped, stop it if it's running",
+      "mode": "no-view"
+    },
+    {
+      "name": "start",
+      "title": "Start WalkingPad",
+      "subtitle": "WalkingPad",
+      "description": "Start the belt, optionally at a speed",
+      "mode": "no-view",
+      "arguments": [
+        { "name": "speed", "placeholder": "km/h", "type": "text", "required": false }
+      ]
+    },
+    {
+      "name": "stop",
+      "title": "Stop WalkingPad",
+      "subtitle": "WalkingPad",
+      "description": "Stop the belt",
+      "mode": "no-view"
+    },
+    {
+      "name": "speed",
+      "title": "Set WalkingPad Speed",
+      "subtitle": "WalkingPad",
+      "description": "Set the belt speed (0.5-6.0 km/h), starting it if needed",
+      "mode": "no-view",
+      "arguments": [
+        { "name": "speed", "placeholder": "km/h", "type": "text", "required": true }
+      ]
+    },
+    {
+      "name": "faster",
+      "title": "WalkingPad Faster",
+      "subtitle": "WalkingPad",
+      "description": "Increase speed (default 0.5 km/h)",
+      "mode": "no-view",
+      "arguments": [
+        { "name": "step", "placeholder": "0.5", "type": "text", "required": false }
+      ]
+    },
+    {
+      "name": "slower",
+      "title": "WalkingPad Slower",
+      "subtitle": "WalkingPad",
+      "description": "Decrease speed (default 0.5 km/h)",
+      "mode": "no-view",
+      "arguments": [
+        { "name": "step", "placeholder": "0.5", "type": "text", "required": false }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.80.0"
+  }
+}
