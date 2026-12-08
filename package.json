@@ -1,8 +1,8 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "walkingpad",
-  "title": "WalkingPad",
-  "description": "Start, stop and change the speed of a KingSmith WalkingPad over Bluetooth",
+  "name": "kingsmith-walkingpad",
+  "title": "KingSmith WalkingPad",
+  "description": "Start, stop and change the speed of a KingSmith WalkingPad treadmill over Bluetooth",
   "icon": "icon.png",
   "author": "rahulpatel",
   "categories": [

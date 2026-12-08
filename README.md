@@ -1,4 +1,4 @@
-# WalkingPad
+# KingSmith WalkingPad for Raycast
 
 A Raycast/Tinycast extension that starts, stops and changes the speed of a KingSmith WalkingPad
 (A1/P1/R1 family) over Bluetooth LE. The Bluetooth side is a small native Swift binary
@@ -9,7 +9,7 @@ The pad accepts one Bluetooth connection at a time, so close the phone app first
 
 ## Install
 
-**Tinycast:** go to **Settings → Extensions → Install → Install from GitHub…** and enter `rahulpatel/raycast-walkingpad`.
+**Tinycast:** go to **Settings → Extensions → Install → Install from GitHub…** and enter `rahulpatel/raycast-kingsmith-walkingpad`.
 Tinycast needs Node and npm/pnpm for this; it runs `install --ignore-scripts` and `ray build`.
 
 **Raycast:** run `npm install && npm run dev` in a clone. Raycast keeps the extension after you stop the dev server.
